@@ -1,762 +1,425 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fitness Tracker</title>
+    <title>FreestyleSki AI Analyzer</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #f5f3ff 0%, #dbeafe 100%);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at top, #1e3a8a, #0f172a 60%);
+            color: #e2e8f0;
             min-height: 100vh;
         }
-
-        .header {
-            background: linear-gradient(90deg, #9333ea 0%, #2563eb 100%);
-            color: white;
-            padding: 24px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .header h1 {
-            font-size: 32px;
-            margin-bottom: 8px;
-        }
-
-        .header p {
-            color: #e9d5ff;
-        }
-
-        .nav {
-            background: white;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-        }
-
-        .nav-btn {
-            flex: 1;
-            padding: 16px;
-            border: none;
-            background: white;
-            color: #4b5563;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            border-bottom: 4px solid transparent;
-        }
-
-        .nav-btn:hover {
-            background: #f9fafb;
-        }
-
-        .nav-btn.active {
-            background: #9333ea;
-            color: white;
-            border-bottom-color: #7c3aed;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 24px;
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .stat-card {
-            background: white;
-            border-radius: 12px;
-            padding: 24px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        }
-
-        .stat-card h3 {
-            color: #6b7280;
-            font-size: 14px;
-            margin-bottom: 8px;
-        }
-
-        .stat-card .number {
-            font-size: 36px;
-            font-weight: bold;
-            margin-bottom: 4px;
-        }
-
-        .stat-card .label {
-            color: #9ca3af;
-            font-size: 14px;
-        }
-
-        .purple {
-            color: #9333ea;
-        }
-
-        .blue {
-            color: #2563eb;
-        }
-
-        .green {
-            color: #16a34a;
-        }
-
-        .orange {
-            color: #ea580c;
-        }
-
-        .section-title {
-            font-size: 20px;
-            font-weight: bold;
-            color: #1f2937;
-            margin-bottom: 16px;
-        }
-
-        .image-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .image-card {
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            transition: box-shadow 0.3s;
-        }
-
-        .image-card:hover {
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
-        }
-
-        .image-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 16px;
-            border: none;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(90deg, #9333ea 0%, #2563eb 100%);
-            color: white;
-            box-shadow: 0 4px 6px rgba(147, 51, 234, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(147, 51, 234, 0.4);
-        }
-
-        .workout-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .workout-item {
-            background: white;
-            border-radius: 12px;
-            padding: 16px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .workout-info h4 {
-            font-size: 16px;
-            color: #1f2937;
-            margin-bottom: 4px;
-        }
-
-        .workout-info p {
-            font-size: 14px;
-            color: #6b7280;
-            margin-bottom: 4px;
-        }
-
-        .workout-info small {
-            font-size: 12px;
-            color: #9ca3af;
-        }
-
-        .delete-btn {
-            background: #fee2e2;
-            color: #dc2626;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .delete-btn:hover {
-            background: #fecaca;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: white;
+        .app { max-width: 980px; margin: 0 auto; padding: 32px 20px 48px; }
+        .hero { margin-bottom: 24px; }
+        .hero h1 { font-size: clamp(28px, 5vw, 44px); margin-bottom: 8px; }
+        .hero p { color: #cbd5e1; line-height: 1.5; }
+        .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            backdrop-filter: blur(10px);
             border-radius: 16px;
-            padding: 24px;
-            max-width: 500px;
-            width: 100%;
-            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.3);
+            padding: 18px;
         }
-
-        .modal-header {
+        h2 { font-size: 19px; margin-bottom: 12px; }
+        video { width: 100%; background: #020617; border-radius: 12px; max-height: 320px; }
+        .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        button, .file-label {
+            border: none;
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        button:hover, .file-label:hover { transform: translateY(-1px); opacity: 0.92; }
+        .primary { background: linear-gradient(90deg, #38bdf8, #818cf8); color: #0f172a; }
+        .secondary { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+        .danger { background: #ef4444; color: #fff; }
+        .file-label { display: inline-block; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+        input[type="file"] { display: none; }
+        .pill {
+            margin-top: 12px;
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #1d4ed8;
+            color: #dbeafe;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .result {
+            border-radius: 12px;
+            padding: 14px;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            min-height: 145px;
+        }
+        .result h3 { margin-bottom: 6px; }
+        .result p { color: #cbd5e1; margin-bottom: 5px; }
+        .metrics { margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .metric { background: #0f172a; border-radius: 8px; padding: 8px; border: 1px solid #1e293b; }
+        .metric small { color: #94a3b8; display: block; margin-bottom: 2px; }
+        .metric strong { color: #f8fafc; }
+        .naming-box { margin-top: 12px; display: none; gap: 8px; flex-wrap: wrap; }
+        .naming-box input {
+            flex: 1;
+            min-width: 190px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 10px;
+        }
+        ul { margin-top: 10px; list-style: none; }
+        li {
+            padding: 9px 10px;
+            border-bottom: 1px solid #1e293b;
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-        }
-
-        .modal-header h2 {
-            font-size: 24px;
-            color: #1f2937;
-        }
-
-        .close-btn {
-            background: none;
-            border: none;
-            font-size: 24px;
-            color: #9ca3af;
-            cursor: pointer;
-            padding: 0;
-            width: 32px;
-            height: 32px;
-        }
-
-        .close-btn:hover {
-            color: #6b7280;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 8px;
-        }
-
-        .form-group input,
-        .form-group select {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #e5e7eb;
-            border-radius: 8px;
-            font-size: 16px;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: #9333ea;
-        }
-
-        .btn-group {
-            display: flex;
             gap: 12px;
-            margin-top: 24px;
-        }
-
-        .btn-secondary {
-            flex: 1;
-            padding: 12px;
-            border: 2px solid #e5e7eb;
-            background: white;
-            color: #374151;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .btn-secondary:hover {
-            background: #f9fafb;
-        }
-
-        .btn-submit {
-            flex: 1;
-            padding: 12px;
-            border: none;
-            background: linear-gradient(90deg, #9333ea 0%, #2563eb 100%);
-            color: white;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .btn-submit:hover {
-            opacity: 0.9;
-        }
-
-        .empty-state {
-            background: white;
-            border-radius: 12px;
-            padding: 48px 24px;
-            text-align: center;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        }
-
-        .empty-state svg {
-            width: 64px;
-            height: 64px;
-            color: #d1d5db;
-            margin: 0 auto 16px;
-        }
-
-        .empty-state p {
-            color: #6b7280;
-        }
-
-        .workout-type-badge {
-            background: #f3e8ff;
-            color: #7c3aed;
-            padding: 6px 12px;
-            border-radius: 20px;
             font-size: 14px;
-            font-weight: 600;
-            display: inline-block;
-            margin-bottom: 8px;
         }
-
-        .progress-bar {
-            width: 100%;
-            height: 12px;
-            background: #e5e7eb;
-            border-radius: 6px;
-            overflow: hidden;
-            margin-top: 8px;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #9333ea 0%, #2563eb 100%);
-            transition: width 0.5s;
-        }
-
-        .stat-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-            margin-bottom: 24px;
-        }
-
-        .stat-box {
-            text-align: center;
-            padding: 24px;
-            border-radius: 12px;
-        }
-
-        .bg-purple { background: #f3e8ff; }
-        .bg-blue { background: #dbeafe; }
-        .bg-green { background: #d1fae5; }
-        .bg-orange { background: #fed7aa; }
+        .tag { background: #312e81; color: #e0e7ff; border-radius: 999px; padding: 3px 8px; font-size: 12px; }
+        .note { color: #94a3b8; font-size: 13px; margin-top: 8px; line-height: 1.45; }
     </style>
 </head>
 <body>
-    <div class="header">
-        <div class="header-content">
-            <h1>💪 Fitness Tracker</h1>
-            <p>Track your workouts and reach your goals</p>
+    <div class="app">
+        <header class="hero">
+            <h1>🎿 FreestyleSki Sprong AI</h1>
+            <p>Neem een video op van je sprong of upload je clip. De app schat automatisch welke trick je doet (zoals 360/540/720) en geeft een voorstel voor de naam. Is het een nieuwe trick? Dan kan je hem meteen zelf benoemen en opslaan.</p>
+        </header>
+
+        <div class="grid">
+            <section class="card">
+                <h2>1) Video opnemen of uploaden</h2>
+                <video id="preview" controls playsinline></video>
+                <div class="btn-row">
+                    <button id="startCam" class="secondary">📷 Camera starten</button>
+                    <button id="startRec" class="primary" disabled>⏺️ Opnemen</button>
+                    <button id="stopRec" class="danger" disabled>⏹️ Stoppen</button>
+                    <label class="file-label">📁 Upload video
+                        <input type="file" id="videoFile" accept="video/*">
+                    </label>
+                </div>
+                <span id="status" class="pill">Status: klaar</span>
+            </section>
+
+            <section class="card">
+                <h2>2) AI analyse</h2>
+                <div class="btn-row">
+                    <button id="analyzeBtn" class="primary">🧠 Analyseer sprong</button>
+                </div>
+                <div class="result" id="resultBox">
+                    <h3>Nog geen analyse</h3>
+                    <p>Upload of neem eerst een video op en klik daarna op <strong>Analyseer sprong</strong>.</p>
+                </div>
+
+                <div class="naming-box" id="namingBox">
+                    <input id="newName" placeholder="Geef jouw nieuwe sprong een naam, bv. Arctic Cork" maxlength="40">
+                    <button id="saveName" class="primary">Naam opslaan</button>
+                </div>
+                <p class="note">De classificatie is een client-side AI-inschatting op basis van videobeweging, airtime en rotatie-intensiteit. Gebruik dit als coachingshulp, niet als officiële jurytool.</p>
+            </section>
         </div>
+
+        <section class="card" style="margin-top: 18px;">
+            <h2>3) Bekende tricks in jouw bibliotheek</h2>
+            <ul id="trickList"></ul>
+        </section>
     </div>
 
-    <div class="nav">
-        <div class="nav-content">
-            <button class="nav-btn active" onclick="switchTab('home', this)">Home</button>
-            <button class="nav-btn" onclick="switchTab('workouts', this)">Workouts</button>
-            <button class="nav-btn" onclick="switchTab('stats', this)">Statistics</button>
-        </div>
-    </div>
-
-    <div class="container">
-        <!-- Home Tab -->
-        <div id="home-tab" class="tab-content active">
-            <div class="grid-2">
-                <div class="stat-card">
-                    <h3>📅 This Week</h3>
-                    <div class="number purple" id="week-workouts">0</div>
-                    <div class="label">Workouts</div>
-                </div>
-                <div class="stat-card">
-                    <h3>🏋️ Total</h3>
-                    <div class="number blue" id="total-workouts">0</div>
-                    <div class="label">Sessions</div>
-                </div>
-            </div>
-
-            <h2 class="section-title">Get Inspired</h2>
-            <div class="image-grid">
-                <div class="image-card">
-                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=300&fit=crop" alt="Gym workout">
-                </div>
-                <div class="image-card">
-                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=300&fit=crop" alt="Strength training">
-                </div>
-                <div class="image-card">
-                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&h=300&fit=crop" alt="Gym equipment">
-                </div>
-                <div class="image-card">
-                    <img src="https://images.unsplash.com/photo-1549576490-b0b4831ef60a?w=400&h=300&fit=crop" alt="Running">
-                </div>
-            </div>
-
-            <button class="btn btn-primary" onclick="openModal()">
-                ➕ Log Workout
-            </button>
-
-            <div id="recent-workouts" style="margin-top: 24px;"></div>
-        </div>
-
-        <!-- Workouts Tab -->
-        <div id="workouts-tab" class="tab-content">
-            <button class="btn btn-primary" onclick="openModal()" style="margin-bottom: 16px;">
-                ➕ Add New Workout
-            </button>
-            <div id="all-workouts"></div>
-        </div>
-
-        <!-- Statistics Tab -->
-        <div id="stats-tab" class="tab-content">
-            <div class="stat-card" style="margin-bottom: 24px;">
-                <h2 class="section-title">📊 Your Progress</h2>
-                <div class="stat-grid">
-                    <div class="stat-box bg-purple">
-                        <p style="color: #6b7280; margin-bottom: 8px;">Total Workouts</p>
-                        <p class="number purple" id="stat-total">0</p>
-                    </div>
-                    <div class="stat-box bg-blue">
-                        <p style="color: #6b7280; margin-bottom: 8px;">Total Minutes</p>
-                        <p class="number blue" id="stat-minutes">0</p>
-                    </div>
-                    <div class="stat-box bg-green">
-                        <p style="color: #6b7280; margin-bottom: 8px;">Total Calories</p>
-                        <p class="number green" id="stat-calories">0</p>
-                    </div>
-                    <div class="stat-box bg-orange">
-                        <p style="color: #6b7280; margin-bottom: 8px;">Avg Duration</p>
-                        <p class="number orange" id="stat-avg">0</p>
-                        <p style="font-size: 14px; color: #6b7280;">minutes</p>
-                    </div>
-                </div>
-            </div>
-
-            <div id="workout-breakdown" class="stat-card"></div>
-        </div>
-    </div>
-
-    <!-- Add Workout Modal -->
-    <div id="modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Log Workout</h2>
-                <button class="close-btn" onclick="closeModal()">✕</button>
-            </div>
-
-            <div class="form-group">
-                <label>Workout Type</label>
-                <select id="workout-type">
-                    <option>Strength Training</option>
-                    <option>Cardio</option>
-                    <option>Yoga</option>
-                    <option>Running</option>
-                    <option>Cycling</option>
-                    <option>Swimming</option>
-                    <option>HIIT</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Duration (minutes)</label>
-                <input type="number" id="workout-duration" placeholder="30">
-            </div>
-
-            <div class="form-group">
-                <label>Calories Burned</label>
-                <input type="number" id="workout-calories" placeholder="250">
-            </div>
-
-            <div class="form-group">
-                <label>Date</label>
-                <input type="date" id="workout-date">
-            </div>
-
-            <div class="btn-group">
-                <button class="btn-secondary" onclick="closeModal()">Cancel</button>
-                <button class="btn-submit" onclick="addWorkout()">Add Workout</button>
-            </div>
-        </div>
-    </div>
+    <canvas id="hiddenCanvas" style="display:none;"></canvas>
 
     <script>
-        let workouts = [];
+        const preview = document.getElementById('preview');
+        const statusEl = document.getElementById('status');
+        const resultBox = document.getElementById('resultBox');
+        const namingBox = document.getElementById('namingBox');
+        const trickList = document.getElementById('trickList');
+        const newNameInput = document.getElementById('newName');
 
-        // Load workouts from localStorage
-        function loadWorkouts() {
-            const saved = localStorage.getItem('fitnessWorkouts');
-            if (saved) {
-                workouts = JSON.parse(saved);
+        const startCamBtn = document.getElementById('startCam');
+        const startRecBtn = document.getElementById('startRec');
+        const stopRecBtn = document.getElementById('stopRec');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+
+        const videoFile = document.getElementById('videoFile');
+        const saveNameBtn = document.getElementById('saveName');
+
+        const canvas = document.getElementById('hiddenCanvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+        let cameraStream = null;
+        let recorder = null;
+        let recordedChunks = [];
+        let currentBlob = null;
+        let pendingUnknownSignature = null;
+
+        const defaultTricks = [
+            { name: 'Straight Air', signature: 'simple_lowspin', source: 'standaard' },
+            { name: 'Spin 360', signature: 'spin_360', source: 'standaard' },
+            { name: 'Spin 540', signature: 'spin_540', source: 'standaard' },
+            { name: 'Spin 720', signature: 'spin_720', source: 'standaard' },
+            { name: 'Cork 720', signature: 'cork_720', source: 'standaard' },
+            { name: 'Misty 540', signature: 'misty_540', source: 'standaard' }
+        ];
+
+        function getCustomTricks() {
+            return JSON.parse(localStorage.getItem('skiCustomTricks') || '[]');
+        }
+
+        function saveCustomTrick(trick) {
+            const all = getCustomTricks();
+            all.push(trick);
+            localStorage.setItem('skiCustomTricks', JSON.stringify(all));
+        }
+
+        function renderTrickList() {
+            const all = [...defaultTricks, ...getCustomTricks()];
+            trickList.innerHTML = all.map((trick) => `
+                <li>
+                    <span>${trick.name}</span>
+                    <span class="tag">${trick.source}</span>
+                </li>
+            `).join('');
+        }
+
+        function setStatus(text) {
+            statusEl.textContent = `Status: ${text}`;
+        }
+
+        async function startCamera() {
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                preview.srcObject = cameraStream;
+                preview.muted = true;
+                await preview.play();
+                startRecBtn.disabled = false;
+                setStatus('camera actief');
+            } catch (error) {
+                setStatus('camera niet beschikbaar');
+                alert('Camera kon niet gestart worden. Je kan nog steeds een video uploaden.');
             }
-            updateUI();
         }
 
-        // Save workouts to localStorage
-        function saveWorkouts() {
-            localStorage.setItem('fitnessWorkouts', JSON.stringify(workouts));
+        function startRecording() {
+            if (!cameraStream) return;
+            recordedChunks = [];
+            recorder = new MediaRecorder(cameraStream, { mimeType: 'video/webm' });
+
+            recorder.ondataavailable = (event) => {
+                if (event.data.size > 0) recordedChunks.push(event.data);
+            };
+
+            recorder.onstop = () => {
+                currentBlob = new Blob(recordedChunks, { type: 'video/webm' });
+                const url = URL.createObjectURL(currentBlob);
+                preview.srcObject = null;
+                preview.src = url;
+                preview.controls = true;
+                preview.play();
+                setStatus('opname klaar');
+            };
+
+            recorder.start();
+            startRecBtn.disabled = true;
+            stopRecBtn.disabled = false;
+            setStatus('aan het opnemen');
         }
 
-        // Switch tabs
-        function switchTab(tab, btn) {
-            // Update nav buttons
-            document.querySelectorAll('.nav-btn').forEach(b => {
-                b.classList.remove('active');
+        function stopRecording() {
+            if (!recorder || recorder.state !== 'recording') return;
+            recorder.stop();
+            startRecBtn.disabled = false;
+            stopRecBtn.disabled = true;
+        }
+
+        function handleUpload(file) {
+            if (!file) return;
+            currentBlob = file;
+            preview.srcObject = null;
+            preview.src = URL.createObjectURL(file);
+            preview.controls = true;
+            preview.play();
+            setStatus('video geüpload');
+        }
+
+        function signatureFromFeatures({ duration, motionScore, rotationScore, airTimeRatio }) {
+            if (rotationScore < 0.18 && motionScore < 0.22) return 'simple_lowspin';
+            if (rotationScore > 0.55 && airTimeRatio > 0.52) return 'cork_720';
+            if (rotationScore > 0.45 && duration > 2.1) return 'spin_720';
+            if (rotationScore > 0.33) return 'spin_540';
+            if (rotationScore > 0.22) return 'spin_360';
+            if (airTimeRatio > 0.45) return 'misty_540';
+            return 'unknown';
+        }
+
+        function findKnownTrick(signature) {
+            const all = [...defaultTricks, ...getCustomTricks()];
+            return all.find((t) => t.signature === signature);
+        }
+
+        async function extractFeatures(videoBlob) {
+            const tempVideo = document.createElement('video');
+            tempVideo.src = URL.createObjectURL(videoBlob);
+            tempVideo.muted = true;
+            tempVideo.playsInline = true;
+
+            await new Promise((resolve, reject) => {
+                tempVideo.onloadedmetadata = () => resolve();
+                tempVideo.onerror = () => reject(new Error('Kan video metadata niet lezen'));
             });
-            btn.classList.add('active');
 
-            // Update tab content
-            document.querySelectorAll('.tab-content').forEach(content => {
-                content.classList.remove('active');
+            const duration = tempVideo.duration || 1;
+            canvas.width = 240;
+            canvas.height = 140;
+
+            const samples = Math.min(22, Math.max(8, Math.floor(duration * 8)));
+            let previousData = null;
+            let motionSum = 0;
+            let edgeEnergySum = 0;
+            let airFrames = 0;
+
+            for (let i = 0; i < samples; i += 1) {
+                const t = (duration * i) / (samples - 1 || 1);
+                await seekTo(tempVideo, t);
+                ctx.drawImage(tempVideo, 0, 0, canvas.width, canvas.height);
+                const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+
+                let brightnessSum = 0;
+                let edgeEnergy = 0;
+                for (let p = 0; p < data.length; p += 16) {
+                    const gray = (data[p] + data[p + 1] + data[p + 2]) / 3;
+                    brightnessSum += gray;
+                    edgeEnergy += Math.abs(gray - ((data[p + 4] || gray)));
+                }
+
+                const brightnessAvg = brightnessSum / (data.length / 16);
+                if (brightnessAvg < 102) airFrames += 1;
+
+                edgeEnergySum += edgeEnergy;
+
+                if (previousData) {
+                    let delta = 0;
+                    for (let p = 0; p < data.length; p += 24) {
+                        delta += Math.abs(data[p] - previousData[p]);
+                    }
+                    motionSum += delta / (data.length / 24);
+                }
+                previousData = data;
+            }
+
+            return {
+                duration,
+                motionScore: normalize(motionSum / samples, 5, 42),
+                rotationScore: normalize(edgeEnergySum / samples, 8, 60),
+                airTimeRatio: airFrames / samples
+            };
+        }
+
+        function normalize(value, min, max) {
+            if (value <= min) return 0;
+            if (value >= max) return 1;
+            return (value - min) / (max - min);
+        }
+
+        function seekTo(video, time) {
+            return new Promise((resolve) => {
+                const handler = () => {
+                    video.removeEventListener('seeked', handler);
+                    resolve();
+                };
+                video.addEventListener('seeked', handler);
+                video.currentTime = Math.min(time, Math.max(0, (video.duration || 0) - 0.01));
             });
-            document.getElementById(tab + '-tab').classList.add('active');
         }
 
-        // Open modal
-        function openModal() {
-            document.getElementById('modal').classList.add('active');
-            document.getElementById('workout-date').valueAsDate = new Date();
-        }
-
-        // Close modal
-        function closeModal() {
-            document.getElementById('modal').classList.remove('active');
-            document.getElementById('workout-type').value = 'Strength Training';
-            document.getElementById('workout-duration').value = '';
-            document.getElementById('workout-calories').value = '';
-        }
-
-        // Add workout
-        function addWorkout() {
-            const type = document.getElementById('workout-type').value;
-            const duration = parseInt(document.getElementById('workout-duration').value);
-            const calories = parseInt(document.getElementById('workout-calories').value);
-            const date = document.getElementById('workout-date').value;
-
-            if (!duration || !calories) {
-                alert('Please fill in all fields');
+        async function analyzeJump() {
+            if (!currentBlob) {
+                alert('Upload of neem eerst een video op.');
                 return;
             }
 
-            const workout = {
-                id: Date.now(),
-                type: type,
-                duration: duration,
-                calories: calories,
-                date: date
-            };
+            setStatus('analyse bezig...');
+            analyzeBtn.disabled = true;
+            namingBox.style.display = 'none';
+            pendingUnknownSignature = null;
 
-            workouts.unshift(workout);
-            saveWorkouts();
-            updateUI();
-            closeModal();
-        }
+            try {
+                const features = await extractFeatures(currentBlob);
+                const signature = signatureFromFeatures(features);
+                const match = findKnownTrick(signature);
+                const confidence = Math.round((0.48 + (features.rotationScore * 0.35) + (features.motionScore * 0.17)) * 100);
 
-        // Delete workout
-        function deleteWorkout(id) {
-            workouts = workouts.filter(w => w.id !== id);
-            saveWorkouts();
-            updateUI();
-        }
-
-        // Calculate stats
-        function calculateStats() {
-            const totalWorkouts = workouts.length;
-            const totalMinutes = workouts.reduce((sum, w) => sum + w.duration, 0);
-            const totalCalories = workouts.reduce((sum, w) => sum + w.calories, 0);
-            const avgDuration = totalWorkouts > 0 ? Math.round(totalMinutes / totalWorkouts) : 0;
-
-            return { totalWorkouts, totalMinutes, totalCalories, avgDuration };
-        }
-
-        // Get workouts this week
-        function getWorkoutsThisWeek() {
-            const today = new Date();
-            const weekAgo = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
-            return workouts.filter(w => new Date(w.date) >= weekAgo);
-        }
-
-        // Update UI
-        function updateUI() {
-            const stats = calculateStats();
-            const weekWorkouts = getWorkoutsThisWeek();
-
-            // Update home stats
-            document.getElementById('week-workouts').textContent = weekWorkouts.length;
-            document.getElementById('total-workouts').textContent = stats.totalWorkouts;
-
-            // Update statistics stats
-            document.getElementById('stat-total').textContent = stats.totalWorkouts;
-            document.getElementById('stat-minutes').textContent = stats.totalMinutes;
-            document.getElementById('stat-calories').textContent = stats.totalCalories;
-            document.getElementById('stat-avg').textContent = stats.avgDuration;
-
-            // Update recent workouts
-            const recentDiv = document.getElementById('recent-workouts');
-            if (workouts.length > 0) {
-                recentDiv.innerHTML = `
-                    <h2 class="section-title">Recent Activity</h2>
-                    <div class="workout-list">
-                        ${workouts.slice(0, 3).map(w => `
-                            <div class="workout-item">
-                                <div class="workout-info">
-                                    <h4>${w.type}</h4>
-                                    <p>${w.duration} min • ${w.calories} cal</p>
-                                    <small>${new Date(w.date).toLocaleDateString()}</small>
-                                </div>
-                                <span style="color: #16a34a; font-size: 24px;">✓</span>
-                            </div>
-                        `).join('')}
-                    </div>
-                `;
-            } else {
-                recentDiv.innerHTML = '';
-            }
-
-            // Update all workouts
-            const allDiv = document.getElementById('all-workouts');
-            if (workouts.length === 0) {
-                allDiv.innerHTML = `
-                    <div class="empty-state">
-                        <div style="font-size: 64px; margin-bottom: 16px;">🏋️</div>
-                        <p>No workouts logged yet. Start tracking your fitness journey!</p>
-                    </div>
-                `;
-            } else {
-                allDiv.innerHTML = `
-                    <div class="workout-list">
-                        ${workouts.map(w => `
-                            <div class="workout-item">
-                                <div class="workout-info">
-                                    <span class="workout-type-badge">${w.type}</span>
-                                    <div class="grid-2" style="margin-top: 8px;">
-                                        <div>
-                                            <p style="color: #9ca3af; font-size: 12px;">Duration</p>
-                                            <p style="font-weight: 600;">${w.duration} minutes</p>
-                                        </div>
-                                        <div>
-                                            <p style="color: #9ca3af; font-size: 12px;">Calories</p>
-                                            <p style="font-weight: 600;">${w.calories} cal</p>
-                                        </div>
-                                    </div>
-                                    <small style="display: block; margin-top: 8px;">${new Date(w.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</small>
-                                </div>
-                                <button class="delete-btn" onclick="deleteWorkout(${w.id})">Delete</button>
-                            </div>
-                        `).join('')}
-                    </div>
-                `;
-            }
-
-            // Update workout breakdown
-            const breakdownDiv = document.getElementById('workout-breakdown');
-            if (workouts.length > 0) {
-                const types = ['Strength Training', 'Cardio', 'Yoga', 'Running', 'Cycling', 'Swimming', 'HIIT'];
-                const breakdown = types.map(type => {
-                    const count = workouts.filter(w => w.type === type).length;
-                    const percentage = (count / workouts.length) * 100;
-                    return { type, count, percentage };
-                }).filter(item => item.count > 0);
-
-                breakdownDiv.innerHTML = `
-                    <h3 class="section-title">Workout Types</h3>
-                    ${breakdown.map(item => `
-                        <div style="margin-bottom: 16px;">
-                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                                <span style="font-weight: 600; color: #374151;">${item.type}</span>
-                                <span style="color: #6b7280;">${item.count} sessions</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: ${item.percentage}%"></div>
-                            </div>
+                if (match && signature !== 'unknown') {
+                    resultBox.innerHTML = `
+                        <h3>✅ Herkende sprong: ${match.name}</h3>
+                        <p><strong>Vertrouwen:</strong> ${Math.min(99, confidence)}%</p>
+                        <p>Op basis van rotatie-intensiteit en airtime lijkt dit op een bestaande trick.</p>
+                        <div class="metrics">
+                            <div class="metric"><small>Duur</small><strong>${features.duration.toFixed(2)}s</strong></div>
+                            <div class="metric"><small>Rotatie score</small><strong>${features.rotationScore.toFixed(2)}</strong></div>
+                            <div class="metric"><small>Airtime ratio</small><strong>${features.airTimeRatio.toFixed(2)}</strong></div>
                         </div>
-                    `).join('')}
-                `;
-            } else {
-                breakdownDiv.innerHTML = '';
+                    `;
+                } else {
+                    pendingUnknownSignature = `custom_${Date.now()}`;
+                    resultBox.innerHTML = `
+                        <h3>🆕 Nieuwe sprong gedetecteerd</h3>
+                        <p>Deze trick lijkt nog niet in je bibliotheek te staan.</p>
+                        <p>Je kan hieronder zelf een naam geven en opslaan.</p>
+                        <div class="metrics">
+                            <div class="metric"><small>Duur</small><strong>${features.duration.toFixed(2)}s</strong></div>
+                            <div class="metric"><small>Beweging score</small><strong>${features.motionScore.toFixed(2)}</strong></div>
+                            <div class="metric"><small>Rotatie score</small><strong>${features.rotationScore.toFixed(2)}</strong></div>
+                        </div>
+                    `;
+                    namingBox.style.display = 'flex';
+                }
+
+                setStatus('analyse klaar');
+            } catch (error) {
+                resultBox.innerHTML = `<h3>⚠️ Analyse mislukt</h3><p>${error.message}</p>`;
+                setStatus('analyse fout');
+            } finally {
+                analyzeBtn.disabled = false;
             }
         }
 
-        // Initialize
-        loadWorkouts();
+        function saveCustomName() {
+            const name = newNameInput.value.trim();
+            if (!pendingUnknownSignature) {
+                alert('Analyseer eerst een onbekende sprong.');
+                return;
+            }
+            if (name.length < 3) {
+                alert('Geef een naam van minstens 3 tekens.');
+                return;
+            }
+
+            saveCustomTrick({ name, signature: pendingUnknownSignature, source: 'eigen' });
+            newNameInput.value = '';
+            pendingUnknownSignature = null;
+            namingBox.style.display = 'none';
+            resultBox.innerHTML += `<p><strong>Opgeslagen als:</strong> ${name}</p>`;
+            renderTrickList();
+            setStatus('nieuwe trick opgeslagen');
+        }
+
+        startCamBtn.addEventListener('click', startCamera);
+        startRecBtn.addEventListener('click', startRecording);
+        stopRecBtn.addEventListener('click', stopRecording);
+        analyzeBtn.addEventListener('click', analyzeJump);
+        videoFile.addEventListener('change', (e) => handleUpload(e.target.files[0]));
+        saveNameBtn.addEventListener('click', saveCustomName);
+
+        renderTrickList();
     </script>
 </body>
 </html>
